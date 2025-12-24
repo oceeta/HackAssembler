@@ -18,6 +18,16 @@ public class Code {
     }
 
     public String jump(String jump) {
-        return "";
+        return switch (jump) {
+            case "" -> "000";
+            case "JGT" -> "001";
+            case "JEQ" -> "010";
+            case "JGE" -> "011";
+            case "JLT" -> "100";
+            case "JNE" -> "101";
+            case "JLE" -> "110";
+            case "JMP" -> "111";
+            default -> null;
+        };
     }
 }

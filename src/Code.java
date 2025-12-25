@@ -1,16 +1,25 @@
 public class Code {
     public String dest(String dest) {
-        return switch (dest) {
-            case "" -> "000";
-            case "M" -> "001";
-            case "D" -> "010";
-            case "DM" -> "011";
-            case "A" -> "100";
-            case "AM" -> "101";
-            case "AD" -> "110";
-            case "ADM" -> "111";
-            default -> null;
-        };
+        switch (dest) {
+            case "":
+                return "000";
+            case "M":
+                return "001";
+            case "D":
+                return "010";
+            case "DM":
+                return "011";
+            case "A":
+                return "100";
+            case "AM":
+                return "101";
+            case "AD":
+                return "110";
+            case "ADM":
+                return "111";
+            default:
+                return null;
+        }
     }
 
     /*
@@ -134,16 +143,25 @@ public class Code {
     }
 
     public String jump(String jump) {
-        return switch (jump) {
-            case "" -> "000";
-            case "JGT" -> "001";
-            case "JEQ" -> "010";
-            case "JGE" -> "011";
-            case "JLT" -> "100";
-            case "JNE" -> "101";
-            case "JLE" -> "110";
-            case "JMP" -> "111";
-            default -> null;
-        };
+        switch (jump) {
+            case "":
+                return "000";
+            case "JGT":
+                return "001";
+            case "JEQ":
+                return "010";
+            case "JGE":
+                return "011";
+            case "JLT":
+                return "100";
+            case "JNE":
+                return "101";
+            case "JLE":
+                return "110";
+            case "JMP":
+                return "111";
+            default:
+                return null;
+        }
     }
 }

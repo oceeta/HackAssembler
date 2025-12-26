@@ -8,14 +8,22 @@ public class Code {
             case "D":
                 return "010";
             case "DM":
+            case "MD":
                 return "011";
             case "A":
                 return "100";
             case "AM":
+            case "MA":
                 return "101";
             case "AD":
+            case "DA":
                 return "110";
             case "ADM":
+            case "AMD":
+            case "MAD":
+            case "MDA":
+            case "DAM":
+            case "DMA":
                 return "111";
             default:
                 return null;
@@ -101,9 +109,9 @@ public class Code {
                 return firstTwoBits[2] + singleLetterForD[1];
             } else if (comp.startsWith("-")) {
                 return firstTwoBits[2] + singleLetterForD[2];
-            } else if (comp.contains("+") && comp.startsWith("D")) {
+            } else if (comp.contains("+") && comp.contains("1")) {
                 return firstTwoBits[2] + singleLetterForD[3];
-            } else if (comp.contains("-") && comp.startsWith("D")) {
+            } else if (comp.contains("-") && comp.contains("1")) {
                 return firstTwoBits[2] + singleLetterForD[4];
             } else if (comp.contains("A")) {
                 if (comp.contains("+")) {
@@ -128,6 +136,8 @@ public class Code {
                     return firstTwoBits[3] + singleLetterExceptD[2];
                 } else if (comp.contains("+")) {
                     return firstTwoBits[3] + singleLetterExceptD[3];
+                } else if (comp.contains("-") && comp.contains("1")) {
+                    return firstTwoBits[3] + singleLetterExceptD[4];
                 }
             } else {
                 if (comp.equals("0")) {

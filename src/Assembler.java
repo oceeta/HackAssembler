@@ -4,6 +4,7 @@ import java.io.IOException;
 
 public class Assembler {
     static Code cd = new Code();
+    static SymbolTable st = new SymbolTable();
 
     public static void main(String[] args) {
         if (args.length == 0) {
@@ -15,19 +16,42 @@ public class Assembler {
         String outputPath = inputPath.replace(".asm", ".hack");
 
         try {
-            Parser ps = new Parser(inputPath);
+            Parser ps = new Parser(inputPath); // first pass
+            Parser ps2 = new Parser(inputPath); // second pass
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath))) {
+
+                // first pass to get where labels are defined
+                int lineCounter = 0;
                 while (ps.hasMoreLines()) {
                     ps.advance();
+                    if (ps.instructionType().equals("L_INSTRUCTION")) {
+                        st.addEntry(ps.symbol(), lineCounter);
+                        lineCounter--;
+                    }
+                    lineCounter++;
+                }
+
+                // second pass to translate to binary
+                short variableAddress = 16;
+                while (ps2.hasMoreLines()) {
+                    ps2.advance();
 
                     String binaryLine = null;
 
-                    if (ps.instructionType().equals("A_INSTRUCTION")) {
-                        binaryLine = convertAtoBinary(ps.symbol());
-                    } else if (ps.instructionType().equals("C_INSTRUCTION")) {
-                        binaryLine = convertCtoBinary(ps.comp(), ps.dest(), ps.jump());
+                    if (ps2.instructionType().equals("A_INSTRUCTION")) {
+                        if (!Character.isDigit(ps2.symbol().charAt(0))) {
+                            if (!st.contains(ps2.symbol())) {
+                                st.addEntry(ps2.symbol(), variableAddress);
+                                variableAddress++;
+                            }
+                            String binaryNumber = Integer.toString(st.getAddress(ps2.symbol()));
+                            binaryLine = convertAtoBinary(binaryNumber);
+                        } else {
+                            binaryLine = convertAtoBinary(ps2.symbol());
+                        }
+                    } else if (ps2.instructionType().equals("C_INSTRUCTION")) {
+                        binaryLine = convertCtoBinary(ps2.comp(), ps2.dest(), ps2.jump());
                     }
-
                     if (binaryLine != null) {
                         writer.write(binaryLine);
                         writer.newLine();

@@ -2,7 +2,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class BasicAssembler {
+public class Assembler {
     static Code cd = new Code();
 
     public static void main(String[] args) {

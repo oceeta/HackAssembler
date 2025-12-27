@@ -18,7 +18,7 @@ public class Parser {
                 nextLine = nextLine.substring(0, nextLine.indexOf("/")).trim();
             }
             if (!nextLine.isEmpty()) {
-                nextLine = nextLine;
+                nextLine = nextLine.trim();
                 return true;
             }
         }
